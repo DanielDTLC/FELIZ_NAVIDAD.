@@ -1,0 +1,24 @@
+{
+  "name": "pecysnoos-christmas",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "optimize-images": "node scripts/optimize-images.mjs",
+    "deploy": "vite build && gh-pages -d dist --dotfiles -m \"Publicar página\""
+  },
+  "dependencies": {
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "gh-pages": "^6.3.0",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.4"
+  }
+}
