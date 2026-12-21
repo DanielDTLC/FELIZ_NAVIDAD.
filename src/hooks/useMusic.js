@@ -138,7 +138,7 @@ export default function useMusic() {
       if (sourceRef.current !== 'musicbox') {
         const wasPlaying = playingRef.current
         fallback()
-        if (wasPlaying) startBox()
+        if (wasPlaying && config.music.useMusicBoxFallback) startBox()
       }
     }
     audio.addEventListener('canplay', ok)
@@ -161,15 +161,20 @@ export default function useMusic() {
   const play = useCallback(async () => {
     const audio = audioRef.current
     try {
-      if (sourceRef.current === 'file' || (sourceRef.current === 'loading' && audio)) {
+      // Con la cajita apagada, siempre se intenta la canción (en celular a veces
+      // tarda en cargar y no avisa que está lista hasta que se toca play).
+      if (audio && sourceRef.current !== 'musicbox') {
         await audio.play()
         setPlaying(true)
-        if (sourceRef.current === 'loading') setSrc('file')
+        if (sourceRef.current !== 'file') setSrc('file')
       } else if (sourceRef.current === 'musicbox') {
         await startBox()
       }
-    } catch {
-      // archivo inexistente o formato no soportado → cajita musical
+    } catch (err) {
+      // El navegador todavía no da permiso (p. ej. el toque no contó): no es culpa del
+      // archivo, así que se queda la canción y se vuelve a intentar en el próximo toque.
+      if (err?.name === 'NotAllowedError' || err?.name === 'AbortError') { setPlaying(false); return }
+      // archivo inexistente o formato no soportado → cajita musical (si está activada)
       if (config.music.useMusicBoxFallback) { setSrc('musicbox'); await startBox().catch(() => setPlaying(false)) }
       else { setSrc('none'); setPlaying(false) }
     }

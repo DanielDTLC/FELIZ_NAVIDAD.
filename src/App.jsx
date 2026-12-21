@@ -35,18 +35,20 @@ export default function App() {
   // La música arranca con el primer toque o tecla en cualquier pantalla (también en la
   // cuenta regresiva y la clave). Los navegadores no permiten sonido antes de eso.
   // Si ella la apagó antes, se respeta (startIfEnabled).
-  const { startIfEnabled } = music
+  // En celular solo cuentan como permiso el toque completo (touchend / click), no el
+  // primer contacto del dedo. Se sigue escuchando hasta que la música suene de verdad.
+  const { startIfEnabled, playing } = music
   useEffect(() => {
-    const events = ['pointerdown', 'keydown', 'touchend']
-    const off = () => events.forEach((e) => window.removeEventListener(e, onFirst, true))
-    function onFirst(e) {
+    if (playing) return
+    const events = ['touchend', 'click', 'keydown']
+    const off = () => events.forEach((e) => window.removeEventListener(e, onTap, true))
+    function onTap(e) {
       if (e.target?.closest?.('.music-player')) { off(); return } // ese toque ya maneja la música
-      off()
       startIfEnabled()
     }
-    events.forEach((e) => window.addEventListener(e, onFirst, true))
+    events.forEach((e) => window.addEventListener(e, onTap, true))
     return off
-  }, [startIfEnabled])
+  }, [startIfEnabled, playing])
 
   // Navegación con #hash para que funcione el botón "atrás" del celular
   useEffect(() => {

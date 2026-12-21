@@ -86,7 +86,7 @@ export const config = {
     // cajita musical generada por el navegador con "Noche de paz"
     // (melodía de dominio público).
     src: 'audio/christmas-music.mp3',
-    useMusicBoxFallback: true,
+    useMusicBoxFallback: false, // sin cajita musical: solo suena christmas-music.mp3
     defaultVolume: 0.45,
     title: 'Música navideña',
   },
