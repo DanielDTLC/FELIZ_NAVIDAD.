@@ -1,0 +1,10 @@
+Coloca aquí tu música con este nombre exacto:
+
+    christmas-music.mp3
+
+Usa una pieza instrumental navideña libre de derechos (por ejemplo de
+Pixabay Music, Free Music Archive o YouTube Audio Library, revisando su licencia).
+
+Mientras el archivo no exista, la página usa una "cajita musical" generada
+por el navegador con la melodía de "Noche de paz" (dominio público).
+Puedes cambiar la ruta o desactivar esa cajita en src/data/config.js → music.
