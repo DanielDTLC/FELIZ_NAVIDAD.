@@ -23,7 +23,6 @@ const readHash = () => {
 
 export default function App() {
   const reduced = useReducedMotion()
-  const music = useMusic()
   const progress = useProgress()
   const [phase, setPhase] = useState(() => {
     if (isLockedUntilChristmas()) return 'countdown' // todavía no es Navidad
@@ -31,15 +30,14 @@ export default function App() {
   })
   const [current, setCurrent] = useState(readHash)
   const { visit } = progress
+  // La música solo existe dentro del mundo navideño (la cuenta regresiva y la clave van en silencio)
+  const music = useMusic({ section: current, active: phase === 'world' })
 
-  // La música arranca con el primer toque o tecla en cualquier pantalla (también en la
-  // cuenta regresiva y la clave). Los navegadores no permiten sonido antes de eso.
-  // Si ella la apagó antes, se respeta (startIfEnabled).
-  // En celular solo cuentan como permiso el toque completo (touchend / click), no el
-  // primer contacto del dedo. Se sigue escuchando hasta que la música suene de verdad.
+  // Si ya había entrado antes (misma pestaña), la música espera su primer toque dentro del mundo.
+  // En celular solo cuenta como permiso el toque completo (touchend / click).
   const { startIfEnabled, playing } = music
   useEffect(() => {
-    if (playing) return
+    if (phase !== 'world' || playing) return
     const events = ['touchend', 'click', 'keydown']
     const off = () => events.forEach((e) => window.removeEventListener(e, onTap, true))
     function onTap(e) {
@@ -48,7 +46,7 @@ export default function App() {
     }
     events.forEach((e) => window.addEventListener(e, onTap, true))
     return off
-  }, [startIfEnabled, playing])
+  }, [phase, startIfEnabled, playing])
 
   // Navegación con #hash para que funcione el botón "atrás" del celular
   useEffect(() => {
@@ -69,28 +67,18 @@ export default function App() {
   }, [])
 
   const unlock = useCallback(() => {
-    music.startIfEnabled() // dentro del gesto del usuario → el navegador permite el audio
+    startIfEnabled() // Snow Flower: dentro del mismo toque que la clave, así el navegador lo permite
     setPhase('entering')
     try { sessionStorage.setItem(SESSION_KEY, '1') } catch { /* sin almacenamiento */ }
     setTimeout(() => setPhase('world'), reduced ? 200 : 2100)
-  }, [music, reduced])
+  }, [startIfEnabled, reduced])
 
   if (phase === 'countdown') {
-    return (
-      <>
-        <ChristmasCountdown onUnlocked={() => setPhase('locked')} />
-        <MusicPlayer music={music} />
-      </>
-    )
+    return <ChristmasCountdown onUnlocked={() => setPhase('locked')} />
   }
 
   if (phase !== 'world') {
-    return (
-      <>
-        <PasswordScreen onUnlock={unlock} />
-        <MusicPlayer music={music} />
-      </>
-    )
+    return <PasswordScreen onUnlock={unlock} />
   }
 
   const Page = PAGES[current]

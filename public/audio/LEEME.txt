@@ -1,21 +1,14 @@
 MÚSICA DE LA PÁGINA
 ===================
 
-Pon aquí todas las canciones que quieras (mp3, m4a, ogg o wav).
-La página las toca TODAS, una tras otra, y al terminar la última vuelve a la primera.
-No hace falta cambiar nada en el código: las encuentra solas.
+Tres canciones, una para cada momento. Deben llamarse exactamente así:
 
-ORDEN
-  Suenan en orden alfabético por nombre de archivo.
-  Para elegir el orden, ponles un número delante:
-      01 - Mi canción favorita.mp3
-      02 - Otra canción.mp3
-      03 - ...
-  El número no se muestra en la página: solo se ve el nombre ("Mi canción favorita").
+  snow-flower.mp3    Snow Flower — V              (Inicio y Nuestra historia)
+  close-to-you.mp3   Close To You — Carpenters    (Recuerdos, Sorpresas y la Carta)
+  snowman.mp3        Snowman — Sia                (Nuestro regalo)
 
-DESPUÉS DE AGREGAR O QUITAR CANCIONES
-  Vuelve a publicar la página (npm run deploy) para que se vean en el link.
+Para cambiar títulos, artistas o qué sección usa cada canción:
+  src/data/music.js
 
-CONSEJOS
-  - Archivos de 3 a 6 MB cada uno cargan bien en el celular.
-  - Si una canción está dañada, la página la salta y sigue con la siguiente.
+Si falta una, la página sigue con las otras dos.
+Después de cambiar algo, vuelve a publicar (npm run deploy).

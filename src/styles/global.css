@@ -857,7 +857,55 @@ p { margin: 0; }
 .w-lights { height: 56px; cursor: pointer; }
 .w-lights > .light-string { height: 56px; }
 
-/* Nombre de la canción y su número en la lista */
-.music-title { display: flex; flex-direction: column; gap: 1px; max-width: 210px; }
-.music-title-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.music-title small { font-size: 0.68rem; font-weight: 600; opacity: 0.75; letter-spacing: 0.02em; }
+/* ── Música: tres canciones, tres momentos ── */
+.music-panel { width: min(272px, calc(100vw - 28px)); bottom: 114px; }
+.music-main-pause { display: grid; place-items: center; }
+.music-now { display: flex; align-items: center; gap: 7px; margin: 0 0 4px; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+.music-title { display: flex; flex-direction: column; gap: 1px; margin-bottom: 10px; }
+.music-title-name { font-family: var(--f-title); font-size: 1.08rem; font-weight: 700; color: var(--cream); line-height: 1.2; }
+.music-title small { font-size: 0.75rem; font-weight: 600; color: var(--gold-light); opacity: 0.85; }
+.eq--sm { height: 11px; gap: 2px; }
+.eq--sm i { width: 2px; background: currentColor; }
+.music-songs { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 4px; }
+.music-song {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 9px; border-radius: 11px;
+  border: 1px solid transparent; background: rgba(255, 255, 255, 0.05); color: var(--cream);
+  font: inherit; text-align: left; cursor: pointer; transition: background 0.2s, border-color 0.2s;
+}
+.music-song:hover:not(:disabled) { background: rgba(255, 255, 255, 0.11); }
+.music-song:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.music-song.is-current { background: rgba(168, 61, 67, 0.4); border-color: rgba(214, 181, 109, 0.5); }
+.music-song:disabled { opacity: 0.45; cursor: not-allowed; }
+.music-song-icon {
+  flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--pine); color: var(--gold-light);
+}
+.music-song.is-current .music-song-icon { background: var(--red); color: #fff; }
+.music-song-text { display: flex; flex-direction: column; min-width: 0; }
+.music-song-title { font-size: 0.8rem; font-weight: 700; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.music-song-artist { font-size: 0.7rem; color: var(--gold-light); opacity: 0.8; }
+
+/* "Ahora suena para ti ❤️": aparece al cambiar de canción y se va solo */
+.music-toast {
+  position: absolute; right: 0; bottom: 114px; width: max-content; max-width: min(250px, calc(100vw - 28px));
+  display: flex; flex-direction: column; gap: 1px; padding: 10px 14px 11px; border-radius: 14px;
+  background: linear-gradient(135deg, rgba(40, 88, 68, 0.95), rgba(26, 60, 46, 0.95));
+  border: 1px solid rgba(214, 181, 109, 0.55); color: var(--cream);
+  box-shadow: var(--shadow-lift); pointer-events: none; text-align: right;
+  animation: musicToast 4.5s var(--ease) forwards;
+}
+.music-toast-label { font-family: var(--f-script); font-size: 1rem; color: var(--gold-light); }
+.music-toast strong { font-family: var(--f-title); font-size: 1.05rem; line-height: 1.2; }
+.music-toast-artist { font-size: 0.74rem; font-weight: 700; color: var(--gold); letter-spacing: 0.04em; }
+@keyframes musicToast {
+  0% { opacity: 0; transform: translateY(10px) scale(0.96); }
+  10%, 82% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .music-toast { animation: musicToastFade 4.5s linear forwards; }
+  @keyframes musicToastFade { 0%, 88% { opacity: 1; } 100% { opacity: 0; } }
+}
+@media (min-width: 600px) {
+  .music-panel, .music-toast { bottom: 68px; }
+}

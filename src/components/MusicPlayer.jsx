@@ -1,33 +1,96 @@
 import { useEffect, useRef, useState } from 'react'
-import { Music, Pause, SkipForward, Volume2, VolumeX, Volume1 } from 'lucide-react'
-import config from '../data/config'
+import { ListMusic, Music, Pause, Play, Volume1, Volume2, VolumeX } from 'lucide-react'
+import { musicSettings } from '../data/music'
 
-/** Botón flotante de música con control de volumen. */
+/** Barritas que se mueven mientras suena. */
+const Eq = ({ small = false }) => (
+  <span className={`eq ${small ? 'eq--sm' : ''}`} aria-hidden="true"><i /><i /><i /><i /></span>
+)
+
+/**
+ * Reproductor flotante: botón principal (play/pausa), panel con la canción actual,
+ * las tres canciones para elegir y el volumen. Además, el aviso "Ahora suena para ti ❤️"
+ * cada vez que cambia la canción.
+ */
 export default function MusicPlayer({ music }) {
-  const { playing, toggle, volume, setVolume, source, next, trackCount, trackIndex, trackName } = music
+  const { playing, toggle, volume, setVolume, current, songs, select, manualId, toast, hasMusic } = music
   const [open, setOpen] = useState(false)
   const wrapRef = useRef(null)
 
   useEffect(() => {
     if (!open) return
     const onDown = (e) => { if (!wrapRef.current?.contains(e.target)) setOpen(false) }
+    const onKey = (e) => { if (e.key === 'Escape') setOpen(false) }
     document.addEventListener('pointerdown', onDown)
-    return () => document.removeEventListener('pointerdown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
   }, [open])
 
+  if (!hasMusic) return null
+
   const VolIcon = volume === 0 ? VolumeX : volume < 0.5 ? Volume1 : Volume2
-  const sourceLabel = source === 'musicbox' ? 'Cajita musical · Noche de paz' : (trackName || config.music.title)
+  const label = current ? `${current.title} — ${current.artist}` : 'Música'
 
   return (
     <div className={`music-player ${playing ? 'is-playing' : ''}`} ref={wrapRef}>
+      {toast && !open && (
+        <div key={toast.key} className="music-toast" role="status" aria-live="polite">
+          <span className="music-toast-label">{musicSettings.toastLabel}</span>
+          <strong>{toast.song.title}</strong>
+          <span className="music-toast-artist">{toast.song.artist}</span>
+        </div>
+      )}
+
       {open && (
-        <div className="music-panel" role="group" aria-label="Volumen de la música">
-          <p className="music-title">
-            <span className="music-title-name">{sourceLabel}</span>
-            {trackCount > 1 && <small>Canción {trackIndex + 1} de {trackCount}</small>}
+        <div className="music-panel" role="group" aria-label="Música">
+          <p className="music-now">
+            {playing ? <Eq small /> : <Music size={13} aria-hidden="true" />}
+            <span>{playing ? 'Sonando ahora' : 'En pausa'}</span>
           </p>
+          <p className="music-title">
+            <span className="music-title-name">{current?.title}</span>
+            <small>{current?.artist}</small>
+          </p>
+
+          <ul className="music-songs" aria-label="Elegir canción">
+            {songs.map((s) => {
+              const isCurrent = current?.id === s.id
+              return (
+                <li key={s.id}>
+                  <button
+                    type="button"
+                    className={`music-song ${isCurrent ? 'is-current' : ''}`}
+                    onClick={() => select(s.id)}
+                    disabled={!s.available}
+                    aria-current={isCurrent ? 'true' : undefined}
+                    aria-label={`${s.title}, ${s.artist}${s.available ? '' : ' (no disponible)'}`}
+                  >
+                    <span className="music-song-icon" aria-hidden="true">
+                      {isCurrent && playing ? <Eq small /> : <Play size={12} />}
+                    </span>
+                    <span className="music-song-text">
+                      <span className="music-song-title">{s.title}</span>
+                      <span className="music-song-artist">
+                        {s.available ? s.artist : 'No disponible'}
+                        {isCurrent && manualId === s.id && ' · elegida por ti'}
+                      </span>
+                    </span>
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+
           <div className="music-volume">
-            <button type="button" className="icon-btn icon-btn--sm" onClick={() => setVolume(volume === 0 ? config.music.defaultVolume : 0)} aria-label={volume === 0 ? 'Activar sonido' : 'Silenciar'}>
+            <button
+              type="button"
+              className="icon-btn icon-btn--sm"
+              onClick={() => setVolume(volume === 0 ? musicSettings.defaultVolume : 0)}
+              aria-label={volume === 0 ? 'Activar sonido' : 'Silenciar'}
+            >
               <VolIcon size={16} />
             </button>
             <input
@@ -35,31 +98,29 @@ export default function MusicPlayer({ music }) {
               onChange={(e) => setVolume(Number(e.target.value))}
               aria-label="Volumen" style={{ '--val': `${volume * 100}%` }}
             />
-            {trackCount > 1 && (
-              <button type="button" className="icon-btn icon-btn--sm" onClick={next} aria-label="Siguiente canción" title="Siguiente canción">
-                <SkipForward size={16} />
-              </button>
-            )}
           </div>
         </div>
       )}
-      <button type="button" className="music-volume-toggle icon-btn" onClick={() => setOpen((o) => !o)} aria-label="Ajustar volumen" aria-expanded={open}>
-        <VolIcon size={16} />
+
+      <button
+        type="button"
+        className="music-volume-toggle icon-btn"
+        onClick={() => setOpen((o) => !o)}
+        aria-label="Canciones y volumen"
+        aria-expanded={open}
+        title="Canciones y volumen"
+      >
+        <ListMusic size={17} />
       </button>
       <button
         type="button"
         className="music-main"
         onClick={toggle}
-        disabled={trackCount === 0 && source === 'none'}
-        aria-label={playing ? 'Pausar música' : 'Reproducir música'}
-        title={sourceLabel}
+        aria-label={playing ? `Pausar música: ${label}` : `Reproducir música: ${label}`}
+        title={label}
       >
-        {playing ? (
-          <span className="eq" aria-hidden="true"><i /><i /><i /><i /></span>
-        ) : (
-          <Music size={20} aria-hidden="true" />
-        )}
-        {playing && <Pause size={12} className="music-main-pause" aria-hidden="true" />}
+        {playing ? <Eq /> : <Music size={20} aria-hidden="true" />}
+        <span className="music-main-pause" aria-hidden="true">{playing ? <Pause size={12} /> : <Play size={12} />}</span>
       </button>
     </div>
   )

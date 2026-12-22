@@ -80,16 +80,7 @@ export const config = {
   },
 
   // ── Música ─────────────────────────────────────────────────────
-  music: {
-    // Coloca tu archivo en public/audio/christmas-music.mp3
-    // (instrumental y libre de derechos). Si no existe, suena una
-    // cajita musical generada por el navegador con "Noche de paz"
-    // (melodía de dominio público).
-    src: 'audio/christmas-music.mp3',
-    useMusicBoxFallback: false, // sin cajita musical: solo suena christmas-music.mp3
-    defaultVolume: 0.45,
-    title: 'Música navideña',
-  },
+  // La música (tres canciones, una por momento) se configura en src/data/music.js
 }
 
 export default config

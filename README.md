@@ -21,7 +21,8 @@ npm run build        # genera la carpeta dist/ lista para subir
 
 | Quiero cambiar… | Archivo |
 | --- | --- |
-| Contraseña, pista, bienvenida, carta, dedicatoria final, fecha, música | `src/data/config.js` |
+| Contraseña, pista, bienvenida, carta, dedicatoria final, fecha | `src/data/config.js` |
+| Canciones y en qué sección suena cada una | `src/data/music.js` |
 | Fotos del álbum, sus textos y categorías | `src/data/photos.js` |
 | Recuerdos de la línea del tiempo | `src/data/memories.js` |
 | Sorpresas, secretos del pueblito, frases de estrellas, razones del frasco | `src/data/surprises.js` |
@@ -36,8 +37,20 @@ npm run build        # genera la carpeta dist/ lista para subir
 
 ## Música
 
-Coloca una pieza instrumental libre de derechos en `public/audio/christmas-music.mp3`.
-Mientras no exista, suena una cajita musical con "Noche de paz" (dominio público), generada por el navegador.
+Tres canciones, una para cada momento (archivos en `public/audio/`):
+
+| Momento | Secciones | Canción | Archivo |
+| --- | --- | --- | --- |
+| Entrar al mundo navideño | Inicio, Nuestra historia | Snow Flower — V | `snow-flower.mp3` |
+| Recuerdos y sentimientos | Nuestros recuerdos, Sorpresas, Mi carta para ti | Close To You — Carpenters | `close-to-you.mp3` |
+| El regalo final | Nuestro regalo | Snowman — Sia | `snowman.mp3` |
+
+- La cuenta regresiva y la pantalla de la clave van en silencio. La música empieza al poner la clave correcta.
+- Entre canciones hay un fundido de unos 2,7 s. Nunca suenan dos a la vez, y si la canción de la sección ya suena no se reinicia.
+- Desde el reproductor (botón de lista, al lado del botón rojo) se puede elegir cualquiera de las tres. Esa elección se respeta hasta pasar a otro momento.
+- Si falta un archivo, esa canción aparece como "No disponible" y las demás siguen funcionando.
+- En iPhone el navegador no deja cambiar el volumen desde la página: las canciones cambian igual, pero sin fundido.
+- "Sorpresas" no tiene canción propia: sigue la que venía sonando.
 
 ## Progreso
 
