@@ -42,8 +42,8 @@ Tres canciones, una para cada momento (archivos en `public/audio/`):
 | Momento | Secciones | Canción | Archivo |
 | --- | --- | --- | --- |
 | Entrar al mundo navideño | Inicio, Nuestra historia | Snow Flower — V | `snow-flower.mp3` |
-| Recuerdos y sentimientos | Nuestros recuerdos, Sorpresas, Mi carta para ti | Close To You — Carpenters | `close-to-you.mp3` |
-| El regalo final | Nuestro regalo | Snowman — Sia | `snowman.mp3` |
+| Recuerdos y sentimientos | Nuestros recuerdos, Sorpresas | Close To You — Carpenters | `close-to-you.mp3` |
+| La carta y el regalo final | Mi carta para ti, Nuestro regalo | Snowman — Sia | `snowman.mp3` |
 
 - La cuenta regresiva y la pantalla de la clave van en silencio. La música empieza al poner la clave correcta.
 - Entre canciones hay un fundido de unos 2,7 s. Nunca suenan dos a la vez, y si la canción de la sección ya suena no se reinicia.

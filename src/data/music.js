@@ -26,7 +26,7 @@ export const songs = [
     title: 'Snowman',
     artist: 'Sia',
     file: 'audio/snowman.mp3',
-    moment: 'El regalo final',
+    moment: 'La carta y el regalo final',
   },
 ]
 
@@ -34,13 +34,14 @@ export const songs = [
  * Qué canción acompaña cada sección.
  * null = la sección no cambia la música (sigue la que venía sonando).
  * "Sorpresas" está entre los recuerdos y la carta, así que deja seguir Close To You.
+ * Snowman empieza en la carta y sigue, sin reiniciarse, hasta el regalo final.
  */
 export const sectionSongs = {
   home: 'snow-flower',
   story: 'snow-flower',
   memories: 'close-to-you',
   surprises: null,
-  letter: 'close-to-you',
+  letter: 'snowman',
   final: 'snowman',
 }
 
