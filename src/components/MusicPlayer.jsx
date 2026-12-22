@@ -13,7 +13,7 @@ const Eq = ({ small = false }) => (
  * cada vez que cambia la canción.
  */
 export default function MusicPlayer({ music }) {
-  const { playing, toggle, volume, setVolume, current, songs, select, manualId, toast, hasMusic } = music
+  const { playing, toggle, volume, setVolume, current, songs, select, manualId, toast, hasMusic, blocked } = music
   const [open, setOpen] = useState(false)
   const wrapRef = useRef(null)
 
@@ -42,6 +42,12 @@ export default function MusicPlayer({ music }) {
           <strong>{toast.song.title}</strong>
           <span className="music-toast-artist">{toast.song.artist}</span>
         </div>
+      )}
+
+      {blocked && !playing && !open && (
+        <p className="music-hint" role="status">
+          <span aria-hidden="true">🔊</span> Toca la pantalla para escuchar la música
+        </p>
       )}
 
       {open && (

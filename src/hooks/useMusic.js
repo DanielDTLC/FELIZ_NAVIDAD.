@@ -41,9 +41,11 @@ export default function useMusic({ section, active }) {
   const [missing, setMissing] = useState([])
   const [manualId, setManualId] = useState(null)
   const [toast, setToast] = useState(null) // { song, key }
+  const [blocked, setBlocked] = useState(false) // el navegador no dejó sonar sin un toque
 
   const audioRef = useRef(null)
   const loadedRef = useRef(null) // canción cargada en el <audio>
+  const announcedRef = useRef(null) // última canción anunciada con "Ahora suena para ti"
   const desiredRef = useRef(currentId) // la que debería sonar
   const wantRef = useRef(false) // queremos que suene (también durante un fundido)
   const missingRef = useRef(new Set())
@@ -105,8 +107,7 @@ export default function useMusic({ section, active }) {
     wantRef.current = true
 
     const startNew = () => {
-      const changed = loadedRef.current !== id
-      if (changed) {
+      if (loadedRef.current !== id) {
         a.src = asset(songById(id).file)
         loadedRef.current = id
       }
@@ -114,13 +115,17 @@ export default function useMusic({ section, active }) {
       Promise.resolve(a.play())
         .then(() => {
           if (!wantRef.current || loadedRef.current !== id) return
+          setBlocked(false)
           setPlaying(true)
           fade(prefsRef.current.volume, musicSettings.fadeInMs)
-          if (changed) showToast(id)
+          // Se anuncia cuando de verdad empieza a sonar una canción distinta
+          // (no al retomar tras una pausa, y sí después de un intento bloqueado)
+          if (announcedRef.current !== id) { announcedRef.current = id; showToast(id) }
         })
         .catch((err) => {
           if (err?.name === 'AbortError') return // la reemplazó otro cambio de canción
           wantRef.current = false // sin permiso todavía: se intenta con el próximo toque
+          if (err?.name === 'NotAllowedError') setBlocked(true)
           setPlaying(false)
         })
     }
@@ -277,6 +282,7 @@ export default function useMusic({ section, active }) {
     songs: list,
     hasMusic: list.some((s) => s.available),
     toast,
+    blocked,
     play,
     pause,
     toggle,

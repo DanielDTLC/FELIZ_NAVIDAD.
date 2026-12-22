@@ -49,6 +49,12 @@ export default function App() {
     return off
   }, [withMusic, startIfEnabled, playing])
 
+  // Al abrir (cuenta regresiva o mundo) intenta sonar sola, sin esperar el toque.
+  // Si el navegador lo bloquea, el reproductor muestra un aviso y suena con el primer toque.
+  useEffect(() => {
+    if (withMusic) startIfEnabled()
+  }, [withMusic, startIfEnabled])
+
   // Al terminar la cuenta regresiva, la pantalla de la clave va en silencio (fundido corto)
   useEffect(() => {
     if (phase === 'locked') pause(false)
