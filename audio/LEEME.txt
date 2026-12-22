@@ -1,10 +1,14 @@
-Coloca aquí tu música con este nombre exacto:
+MÚSICA DE LA PÁGINA
+===================
 
-    christmas-music.mp3
+Tres canciones, una para cada momento. Deben llamarse exactamente así:
 
-Usa una pieza instrumental navideña libre de derechos (por ejemplo de
-Pixabay Music, Free Music Archive o YouTube Audio Library, revisando su licencia).
+  snow-flower.mp3    Snow Flower — V              (Inicio y Nuestra historia)
+  close-to-you.mp3   Close To You — Carpenters    (Recuerdos y Sorpresas)
+  snowman.mp3        Snowman — Sia                (la Carta y Nuestro regalo)
 
-Mientras el archivo no exista, la página usa una "cajita musical" generada
-por el navegador con la melodía de "Noche de paz" (dominio público).
-Puedes cambiar la ruta o desactivar esa cajita en src/data/config.js → music.
+Para cambiar títulos, artistas o qué sección usa cada canción:
+  src/data/music.js
+
+Si falta una, la página sigue con las otras dos.
+Después de cambiar algo, vuelve a publicar (npm run deploy).
