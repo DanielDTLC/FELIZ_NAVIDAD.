@@ -1,6 +1,18 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import config from '../data/config'
 import { asset } from '../utils/images'
+import playlist from 'virtual:playlist'
+
+/* Canciones: todas las de public/audio/, en orden por nombre (01-…, 02-…).
+   Si la carpeta está vacía se usa config.music.src. */
+const TRACKS = playlist.length ? playlist.map((f) => `audio/${f}`) : (config.music.src ? [config.music.src] : [])
+
+/** "02 - Last Christmas_final.mp3" → "Last Christmas final" */
+export function trackTitle(file = '') {
+  const base = file.split('/').pop().replace(/\.[a-z0-9]+$/i, '')
+  const clean = base.replace(/^\s*\d+\s*[-_.)]*\s*/, '').replace(/[_]+/g, ' ').replace(/\s+/g, ' ').trim()
+  return clean || base
+}
 
 const PREF_KEY = 'pecysnoo-music-v2'
 
@@ -125,15 +137,33 @@ export default function useMusic() {
   const setSrc = (s) => { sourceRef.current = s; setSource(s) }
   const fallback = () => setSrc(config.music.useMusicBoxFallback ? 'musicbox' : 'none')
 
-  // Comprueba si existe el MP3 sin bloquear nada
+  const [track, setTrack] = useState(0)
+  const trackRef = useRef(0)
+  const failsRef = useRef(0)
+
+  // Prepara la lista de canciones sin bloquear nada
   useEffect(() => {
-    if (!config.music.src) { fallback(); return }
+    if (!TRACKS.length) { fallback(); return }
     const audio = new Audio()
-    audio.loop = true
+    audio.loop = TRACKS.length === 1
     audio.preload = 'auto'
     audio.volume = prefsRef.current.volume
-    const ok = () => { if (sourceRef.current === 'loading') setSrc('file') }
+    const load = (i) => {
+      trackRef.current = i
+      setTrack(i)
+      audio.src = asset(TRACKS[i])
+    }
+    // Pasa a la siguiente (y vuelve a la primera después de la última)
+    const advance = () => {
+      load((trackRef.current + 1) % TRACKS.length)
+      if (playingRef.current) audio.play().catch(() => {})
+    }
+    audioRef.current = audio
+    audioRef.current.next = advance
+    const ok = () => { failsRef.current = 0; if (sourceRef.current === 'loading') setSrc('file') }
     const bad = () => {
+      // Una canción dañada no detiene la lista: se salta a la siguiente
+      if (TRACKS.length > 1 && failsRef.current < TRACKS.length) { failsRef.current++; advance(); return }
       if (sourceRef.current === 'file' && !audio.paused) return
       if (sourceRef.current !== 'musicbox') {
         const wasPlaying = playingRef.current
@@ -143,8 +173,8 @@ export default function useMusic() {
     }
     audio.addEventListener('canplay', ok)
     audio.addEventListener('error', bad)
-    audio.src = asset(config.music.src)
-    audioRef.current = audio
+    audio.addEventListener('ended', advance)
+    load(0)
     return () => { audio.pause(); audio.removeAttribute('src'); audio.load() }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -198,6 +228,15 @@ export default function useMusic() {
   }, [])
 
   /** Llamar tras una interacción del usuario (p. ej. al entrar). Respeta su preferencia. */
+  /** Salta a la siguiente canción. */
+  const next = useCallback(() => {
+    if (TRACKS.length < 2 || !audioRef.current?.next) return
+    if (!playingRef.current) setPrefs((p) => ({ ...p, enabled: true }))
+    playingRef.current = true
+    audioRef.current.next()
+    setPlaying(true)
+  }, [])
+
   const startIfEnabled = useCallback(() => { if (prefsRef.current.enabled) play() }, [play])
 
   // Un video con sonido pide silencio: pausa la música y la retoma al terminar.
@@ -217,5 +256,8 @@ export default function useMusic() {
     try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)) } catch { /* sin almacenamiento */ }
   }, [prefs])
 
-  return { playing, source, volume: prefs.volume, enabled: prefs.enabled, play, pause, toggle, setVolume, startIfEnabled }
+  return {
+    playing, source, volume: prefs.volume, enabled: prefs.enabled, play, pause, toggle, setVolume, startIfEnabled,
+    next, trackCount: TRACKS.length, trackIndex: track, trackName: TRACKS.length ? trackTitle(TRACKS[track]) : '',
+  }
 }

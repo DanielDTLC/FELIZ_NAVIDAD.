@@ -1,10 +1,21 @@
-Coloca aquí tu música con este nombre exacto:
+MÚSICA DE LA PÁGINA
+===================
 
-    christmas-music.mp3
+Pon aquí todas las canciones que quieras (mp3, m4a, ogg o wav).
+La página las toca TODAS, una tras otra, y al terminar la última vuelve a la primera.
+No hace falta cambiar nada en el código: las encuentra solas.
 
-Usa una pieza instrumental navideña libre de derechos (por ejemplo de
-Pixabay Music, Free Music Archive o YouTube Audio Library, revisando su licencia).
+ORDEN
+  Suenan en orden alfabético por nombre de archivo.
+  Para elegir el orden, ponles un número delante:
+      01 - Mi canción favorita.mp3
+      02 - Otra canción.mp3
+      03 - ...
+  El número no se muestra en la página: solo se ve el nombre ("Mi canción favorita").
 
-Mientras el archivo no exista, la página usa una "cajita musical" generada
-por el navegador con la melodía de "Noche de paz" (dominio público).
-Puedes cambiar la ruta o desactivar esa cajita en src/data/config.js → music.
+DESPUÉS DE AGREGAR O QUITAR CANCIONES
+  Vuelve a publicar la página (npm run deploy) para que se vean en el link.
+
+CONSEJOS
+  - Archivos de 3 a 6 MB cada uno cargan bien en el celular.
+  - Si una canción está dañada, la página la salta y sigue con la siguiente.

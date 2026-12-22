@@ -856,3 +856,8 @@ p { margin: 0; }
    (la regla general .hotspot > .light-string las dejaba en 0 px). */
 .w-lights { height: 56px; cursor: pointer; }
 .w-lights > .light-string { height: 56px; }
+
+/* Nombre de la canción y su número en la lista */
+.music-title { display: flex; flex-direction: column; gap: 1px; max-width: 210px; }
+.music-title-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.music-title small { font-size: 0.68rem; font-weight: 600; opacity: 0.75; letter-spacing: 0.02em; }
