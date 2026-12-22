@@ -5,7 +5,7 @@ Tres canciones, una para cada momento. Deben llamarse exactamente así:
 
   snow-flower.mp3    Snow Flower — V              (Inicio y Nuestra historia)
   close-to-you.mp3   Close To You — Carpenters    (Recuerdos y Sorpresas)
-  snowman.mp3        Snowman — Sia                (la Carta y Nuestro regalo)
+  snowman.mp3        Snowman — Sia                (cuenta regresiva, la Carta y Nuestro regalo)
 
 Para cambiar títulos, artistas o qué sección usa cada canción:
   src/data/music.js

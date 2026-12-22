@@ -30,14 +30,15 @@ export default function App() {
   })
   const [current, setCurrent] = useState(readHash)
   const { visit } = progress
-  // La música solo existe dentro del mundo navideño (la cuenta regresiva y la clave van en silencio)
-  const music = useMusic({ section: current, active: phase === 'world' })
+  // Música: Snowman en la cuenta regresiva, silencio en la clave y la de cada sección en el mundo
+  const withMusic = phase === 'world' || phase === 'countdown'
+  const music = useMusic({ section: phase === 'countdown' ? 'countdown' : current, active: withMusic })
 
   // Si ya había entrado antes (misma pestaña), la música espera su primer toque dentro del mundo.
   // En celular solo cuenta como permiso el toque completo (touchend / click).
-  const { startIfEnabled, playing } = music
+  const { startIfEnabled, playing, pause } = music
   useEffect(() => {
-    if (phase !== 'world' || playing) return
+    if (!withMusic || playing) return
     const events = ['touchend', 'click', 'keydown']
     const off = () => events.forEach((e) => window.removeEventListener(e, onTap, true))
     function onTap(e) {
@@ -46,7 +47,12 @@ export default function App() {
     }
     events.forEach((e) => window.addEventListener(e, onTap, true))
     return off
-  }, [phase, startIfEnabled, playing])
+  }, [withMusic, startIfEnabled, playing])
+
+  // Al terminar la cuenta regresiva, la pantalla de la clave va en silencio (fundido corto)
+  useEffect(() => {
+    if (phase === 'locked') pause(false)
+  }, [phase, pause])
 
   // Navegación con #hash para que funcione el botón "atrás" del celular
   useEffect(() => {
@@ -74,7 +80,12 @@ export default function App() {
   }, [startIfEnabled, reduced])
 
   if (phase === 'countdown') {
-    return <ChristmasCountdown onUnlocked={() => setPhase('locked')} />
+    return (
+      <>
+        <ChristmasCountdown onUnlocked={() => setPhase('locked')} />
+        <MusicPlayer music={music} />
+      </>
+    )
   }
 
   if (phase !== 'world') {

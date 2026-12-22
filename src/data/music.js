@@ -35,8 +35,10 @@ export const songs = [
  * null = la sección no cambia la música (sigue la que venía sonando).
  * "Sorpresas" está entre los recuerdos y la carta, así que deja seguir Close To You.
  * Snowman empieza en la carta y sigue, sin reiniciarse, hasta el regalo final.
+ * También suena en la cuenta regresiva; la pantalla de la clave va en silencio.
  */
 export const sectionSongs = {
+  countdown: 'snowman', // pantalla de la cuenta regresiva (antes de Navidad)
   home: 'snow-flower',
   story: 'snow-flower',
   memories: 'close-to-you',
