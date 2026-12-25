@@ -28,6 +28,14 @@ export const songs = [
     file: 'audio/snowman.mp3',
     moment: 'La carta y el regalo final',
   },
+  {
+    id: 'time-is-tearing-us-apart',
+    title: 'Time Is Tearing Us Apart',
+    artist: '', // el archivo no trae artista: agrégalo aquí si quieres que se muestre
+    file: 'audio/time-is-tearing-us-apart.mp3',
+    moment: 'La espera hasta Navidad',
+    onlyCountdown: true, // solo en la cuenta regresiva: no aparece en la lista del mundo navideño
+  },
 ]
 
 /**
@@ -35,10 +43,10 @@ export const songs = [
  * null = la sección no cambia la música (sigue la que venía sonando).
  * "Sorpresas" está entre los recuerdos y la carta, así que deja seguir Close To You.
  * Snowman empieza en la carta y sigue, sin reiniciarse, hasta el regalo final.
- * También suena en la cuenta regresiva; la pantalla de la clave va en silencio.
+ * La cuenta regresiva tiene su propia canción; la pantalla de la clave va en silencio.
  */
 export const sectionSongs = {
-  countdown: 'snowman', // pantalla de la cuenta regresiva (antes de Navidad)
+  countdown: 'time-is-tearing-us-apart', // pantalla de la cuenta regresiva (antes de Navidad)
   home: 'snow-flower',
   story: 'snow-flower',
   memories: 'close-to-you',

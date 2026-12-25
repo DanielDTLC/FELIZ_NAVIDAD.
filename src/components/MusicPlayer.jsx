@@ -32,7 +32,9 @@ export default function MusicPlayer({ music }) {
   if (!hasMusic) return null
 
   const VolIcon = volume === 0 ? VolumeX : volume < 0.5 ? Volume1 : Volume2
-  const label = current ? `${current.title} — ${current.artist}` : 'Música'
+  const label = current ? `${current.title}${current.artist ? ` — ${current.artist}` : ''}` : 'Música'
+  // La canción de la espera solo aparece en la lista mientras es la que suena
+  const listed = songs.filter((s) => !s.onlyCountdown || s.id === current?.id)
 
   return (
     <div className={`music-player ${playing ? 'is-playing' : ''}`} ref={wrapRef}>
@@ -40,7 +42,7 @@ export default function MusicPlayer({ music }) {
         <div key={toast.key} className="music-toast" role="status" aria-live="polite">
           <span className="music-toast-label">{musicSettings.toastLabel}</span>
           <strong>{toast.song.title}</strong>
-          <span className="music-toast-artist">{toast.song.artist}</span>
+          {toast.song.artist && <span className="music-toast-artist">{toast.song.artist}</span>}
         </div>
       )}
 
@@ -58,11 +60,11 @@ export default function MusicPlayer({ music }) {
           </p>
           <p className="music-title">
             <span className="music-title-name">{current?.title}</span>
-            <small>{current?.artist}</small>
+            {current?.artist && <small>{current.artist}</small>}
           </p>
 
           <ul className="music-songs" aria-label="Elegir canción">
-            {songs.map((s) => {
+            {listed.map((s) => {
               const isCurrent = current?.id === s.id
               return (
                 <li key={s.id}>
@@ -72,7 +74,7 @@ export default function MusicPlayer({ music }) {
                     onClick={() => select(s.id)}
                     disabled={!s.available}
                     aria-current={isCurrent ? 'true' : undefined}
-                    aria-label={`${s.title}, ${s.artist}${s.available ? '' : ' (no disponible)'}`}
+                    aria-label={`${s.title}${s.artist ? `, ${s.artist}` : ''}${s.available ? '' : ' (no disponible)'}`}
                   >
                     <span className="music-song-icon" aria-hidden="true">
                       {isCurrent && playing ? <Eq small /> : <Play size={12} />}

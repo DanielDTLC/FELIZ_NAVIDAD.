@@ -45,7 +45,7 @@ Tres canciones, una para cada momento (archivos en `public/audio/`):
 | Recuerdos y sentimientos | Nuestros recuerdos, Sorpresas | Close To You — Carpenters | `close-to-you.mp3` |
 | La carta y el regalo final | Mi carta para ti, Nuestro regalo | Snowman — Sia | `snowman.mp3` |
 
-- En la cuenta regresiva suena Snowman (empieza con el primer toque en la pantalla). La pantalla de la clave va en silencio, y Snow Flower empieza al poner la clave correcta.
+- En la cuenta regresiva suena Time Is Tearing Us Apart (`time-is-tearing-us-apart.mp3`), solo ahí. La pantalla de la clave va en silencio, y Snow Flower empieza al poner la clave correcta.
 - Entre canciones hay un fundido de unos 2,7 s. Nunca suenan dos a la vez, y si la canción de la sección ya suena no se reinicia.
 - Desde el reproductor (botón de lista, al lado del botón rojo) se puede elegir cualquiera de las tres. Esa elección se respeta hasta pasar a otro momento.
 - Si falta un archivo, esa canción aparece como "No disponible" y las demás siguen funcionando.
